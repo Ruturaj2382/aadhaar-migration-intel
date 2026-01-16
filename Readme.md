@@ -1,71 +1,90 @@
 Aadhaar Migration Intelligence Platform (AMIP)
 
-Early warning analytics for population pressure using Address Update Velocity (AUV).
+Early warning analytics for population pressure using Aadhaar address update data.
 
-This repository contains a prototype dashboard developed as part of the UIDAI Data Hackathon
-submission. The objective is to demonstrate how aggregated Aadhaar address update data can
-be used as a high frequency proxy for detecting population pressure at the district level.
+Live demo:
+https://aadhaar-migration-intel.streamlit.app/
 
-The project focuses on operational relevance for administrators rather than prediction or
-estimation of exact population counts.
+Team ID: UIDAI_9567  
+Hackathon Track: Unlocking Societal Trends in Aadhaar
 
-----------------------------------------------------------------
+--------------------------------------------------
 
-What this project shows
+Overview
 
-1. A practical analytical metric called Address Update Velocity (AUV)
-2. A real world validation using the Gurugram water stress event in 2024
-3. How administrative data can surface population pressure earlier than census based methods
-4. A simple interactive dashboard intended for exploratory and monitoring use
+Population planning in India relies heavily on decadal Census data and periodic surveys.
+These sources are reliable but slow to reflect short-term migration and urban population churn.
 
-This is a proof of concept and not a production system.
+This project explores whether aggregated Aadhaar address update activity can be used as a
+high-frequency administrative signal to indicate population pressure at the district level.
 
-----------------------------------------------------------------
+The platform introduces a simple metric called Address Update Velocity (AUV) and demonstrates
+its usefulness through a real-world validation case.
 
-Validation case used
+--------------------------------------------------
 
-Gurugram Water Stress Event (March 2024)
+What this project does
 
-Analysis of Aadhaar address update patterns shows a sustained rise in AUV starting around
-January 2023. Public reports of water stress in Gurugram emerged in March 2024.
+1. Defines Address Update Velocity (AUV) as:
+   Address Updates in a district divided by total Aadhaar enrolment.
 
-This indicates that address update activity reflected population pressure approximately
-14 months before the issue became visible through service disruptions and media reports.
+2. Uses AUV as a proxy indicator for short-term population movement and churn.
 
-The dashboard visualizes this lead time to demonstrate administrative usefulness.
+3. Validates the approach using the Gurugram water stress event of March 2024, where elevated
+   AUV patterns were visible around 14 months before infrastructure stress was publicly reported.
 
-----------------------------------------------------------------
+4. Provides a simple interactive dashboard intended for exploratory and monitoring use by
+   administrators, not for exact population estimation.
 
-How to run the dashboard locally
+--------------------------------------------------
 
-Requirements
-- Python 3.9 or later
-- streamlit
-- pandas
-- plotly
-- pydeck
+Dashboard
 
-Install dependencies
-pip install streamlit pandas plotly pydeck
+The Streamlit dashboard demonstrates two key views:
 
-Run the application
-streamlit run app.py
+- A time series view for Gurugram showing how AUV rose well before the 2024 water crisis.
+- A representative operational map highlighting high and low velocity districts for
+  administrative scanning.
 
-The dashboard will open in a browser at
-http://localhost:8501
+The dashboard is a proof of concept and focuses on interpretability rather than completeness.
 
-----------------------------------------------------------------
+--------------------------------------------------
 
-Notes on data and interpretation
+Actionability
 
-- All values are derived from aggregated administrative data
-- Districts shown on the map are representative and filtered for large enrolment bases
-- Address Update Velocity is a proxy indicator and not a direct measure of migration
-- Results should be interpreted alongside census data and other official statistics
+The project maps AUV signals to realistic administrative responses:
 
-----------------------------------------------------------------
+- High AUV indicates rapid in-migration and potential pressure on food, water, and schooling.
+- Moderate AUV suggests sustained urban expansion requiring capacity audits.
+- Very low AUV may indicate stable or out-migration districts where outreach may be needed.
 
-Disclaimer
+--------------------------------------------------
 
-This project is intended to demonstrate analytical feasibility and policy relevance.
-It does not replace official demographic methods and does not claim exact population figures.
+Technology Used
+
+- Python for data processing and analysis
+- Pandas and NumPy for aggregation
+- Plotly for time-series visualisation
+- PyDeck for geospatial visualisation
+- Streamlit for the interactive dashboard
+
+--------------------------------------------------
+
+Repository Structure
+
+app.py
+Main Streamlit dashboard application
+
+requirements.txt
+Python dependencies for deployment
+
+--------------------------------------------------
+
+Notes and limitations
+
+All values are derived from aggregated administrative data.
+Address Update Velocity is a proxy indicator and does not measure migration directly.
+Results should be interpreted alongside conventional demographic data sources.
+
+This project is a proof of concept developed for the UIDAI Data Hackathon and is not a
+production system.
